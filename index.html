@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Новогодний квест: Тайна снежного королевства</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+
+    <div class="stars" id="stars"></div>
+    <div class="snow-container" id="snow"></div>
+
+
+    <div class="container">
+
+        <header class="header">
+            <div class="logo">
+                <div class="logo-icon">❄</div>
+                <div class="logo-text">Снежное королевство</div>
+            </div>
+
+            <div class="stats">
+                <div class="stat-item">
+                    <div class="stat-value" id="level">1</div>
+                    <div class="stat-label">Уровень</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="score">0</div>
+                    <div class="stat-label">Очки</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="time">25:00</div>
+                    <div class="stat-label">Время</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="gifts">0/12</div>
+                    <div class="stat-label">Подарки</div>
+                </div>
+            </div>
+        </header>
+
+
+        <div class="main-screen active" id="main-screen">
+            <h1 class="main-title">Тайна снежного королевства</h1>
+            <p class="main-subtitle">Волшебство Нового года исчезает! Снежная Королева заморозила время, и только вы
+                можете спасти праздник. Пройдите 7 испытаний, найдите спрятанные подарки и разгадайте тайну
+                заколдованного королевства.</p>
+
+            <div style="margin: 40px 0;">
+                <button class="btn btn-primary btn-large" id="start-quest">
+                    <i class="fas fa-play-circle"></i> Начать приключение
+                </button>
+                <button class="btn btn-secondary btn-large" id="continue-quest" style="display: none;">
+                    <i class="fas fa-history"></i> Продолжить
+                </button>
+            </div>
+
+            <div style="display: flex; gap: 20px; flex-wrap: wrap; justify-content: center;">
+                <button class="btn btn-secondary" id="achievements-btn">
+                    <i class="fas fa-trophy"></i> Достижения
+                </button>
+                <button class="btn btn-secondary" id="instructions-btn">
+                    <i class="fas fa-question-circle"></i> Как играть
+                </button>
+                <button class="btn btn-secondary" id="inventory-btn">
+                    <i class="fas fa-backpack"></i> Инвентарь
+                </button>
+            </div>
+        </div>
+
+
+        <div class="quest-content" id="levels-map">
+            <h2 style="text-align: center; font-size: 2.5rem; margin-bottom: 30px; color: var(--accent);">Карта
+                приключений</h2>
+            <p style="text-align: center; margin-bottom: 40px; font-size: 1.2rem; color: #c2e7ff;">Выберите уровень для
+                прохождения. Каждый уровень открывает новые возможности и приближает вас к разгадке тайны.</p>
+
+            <div class="levels-map" id="levels-container">
+
+            </div>
+
+            <div style="text-align: center; margin-top: 50px;">
+                <button class="btn btn-secondary" id="back-to-main">
+                    <i class="fas fa-arrow-left"></i> На главную
+                </button>
+            </div>
+        </div>
+
+
+        <div class="quest-content" id="game-zone">
+            <div id="game-content">
+
+            </div>
+
+            <div style="margin-top: 40px; display: flex; justify-content: space-between;">
+                <button class="btn btn-secondary" id="back-to-map">
+                    <i class="fas fa-map"></i> Карта уровней
+                </button>
+                <button class="btn btn-primary" id="next-level" style="display: none;">
+                    Следующий уровень <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+
+
+        <div class="inventory" id="inventory">
+            <div class="inventory-title">
+                <h3 style="color: var(--accent);"><i class="fas fa-backpack"></i> Ваш инвентарь</h3>
+                <button id="close-inventory"
+                    style="background: none; border: none; color: white; font-size: 1.5rem; cursor: pointer;">×</button>
+            </div>
+            <div class="inventory-items" id="inventory-items">
+
+            </div>
+        </div>
+
+
+        <div class="modal" id="achievements-modal">
+            <div class="modal-content">
+                <button class="modal-close" id="close-achievements">×</button>
+                <h2 style="font-size: 2.5rem; margin-bottom: 30px; text-align: center; color: var(--gold);"><i
+                        class="fas fa-trophy"></i> Достижения</h2>
+
+                <div class="achievements" id="achievements-list">
+
+                </div>
+            </div>
+        </div>
+
+
+        <div class="modal" id="instructions-modal">
+            <div class="modal-content">
+                <button class="modal-close" id="close-instructions">×</button>
+                <h2 style="font-size: 2.5rem; margin-bottom: 30px; text-align: center; color: var(--secondary);"><i
+                        class="fas fa-question-circle"></i> Как играть</h2>
+
+                <div class="dialogue">
+                    <div class="dialogue-character">
+                        <div class="character-avatar">❄</div>
+                        <div class="character-name">Снегурочка</div>
+                    </div>
+                    <div class="dialogue-text">
+                        <p>Добро пожаловать в снежное королевство! Вот основные правила игры:</p>
+                        <ul style="margin-top: 15px; padding-left: 20px;">
+                            <li>Пройти нужно 7 уровней, каждый со своей уникальной механикой</li>
+                            <li>Собирайте подарки и предметы для инвентаря</li>
+                            <li>Решайте головоломки и загадки, чтобы продвигаться дальше</li>
+                            <li>Следите за временем - у вас есть 25 минут на спасение Нового года</li>
+                            <li>Открывайте достижения за особые успехи</li>
+                            <li>Ваш прогресс сохраняется автоматически</li>
+                        </ul>
+                        <p style="margin-top: 15px;">Удачи в спасении праздника!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <audio id="click-sound" src="https://assets.mixkit.co/sfx/preview/mixkit-select-click-1109.mp3"
+        preload="auto"></audio>
+    <audio id="success-sound" src="https://assets.mixkit.co/sfx/preview/mixkit-winning-chimes-2015.mp3"
+        preload="auto"></audio>
+    <audio id="failure-sound" src="https://assets.mixkit.co/sfx/preview/mixkit-wrong-answer-fail-notification-946.mp3"
+        preload="auto"></audio>
+
+    <script src="main.js"></script>
+</body>
+
+</html>
